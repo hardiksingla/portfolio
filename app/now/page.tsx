@@ -100,7 +100,7 @@ export default function NowPage() {
                     ))}
                 </div>
 
-                {/* Preparing for */}
+                {/* Preparing for section commented out
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -131,6 +131,7 @@ export default function NowPage() {
                         ))}
                     </div>
                 </motion.div>
+                */}
             </div>
         </main>
     );

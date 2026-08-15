@@ -99,7 +99,7 @@ export default function Navbar() {
                             href="/contact"
                             className="btn-bauhaus btn-red text-sm"
                         >
-                            Hire Me
+                            Contact Me
                         </Link>
                     </div>
 
@@ -143,7 +143,7 @@ export default function Navbar() {
                             );
                         })}
                         <Link href="/contact" className="btn-bauhaus btn-red mt-2 justify-center">
-                            Hire Me
+                            Contact Me
                         </Link>
                     </nav>
                 </div>

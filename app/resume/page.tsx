@@ -10,11 +10,7 @@ export default function ResumePage() {
     const handleDownload = () => {
         setDownloading(true);
         setTimeout(() => setDownloading(false), 2000);
-        // In production, link to the actual resume PDF
-        const link = document.createElement("a");
-        link.href = "/resume.pdf";
-        link.download = "Hardik_Singla_Resume.pdf";
-        link.click();
+        window.open("https://drive.google.com/file/d/1-b04L7S1SG-Q6hDqUIM-R3lcv4gtYLBG/view?usp=drive_link", "_blank");
     };
 
     return (
@@ -49,7 +45,7 @@ export default function ResumePage() {
                             {downloading ? "Downloading..." : "Download PDF"}
                         </button>
                         <a
-                            href="/resume.pdf"
+                            href="https://drive.google.com/file/d/1-b04L7S1SG-Q6hDqUIM-R3lcv4gtYLBG/view?usp=drive_link"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-bauhaus btn-white"
@@ -65,7 +61,7 @@ export default function ResumePage() {
                     style={{ minHeight: "800px" }}
                 >
                     <iframe
-                        src="/resume.pdf"
+                        src="https://drive.google.com/file/d/1-b04L7S1SG-Q6hDqUIM-R3lcv4gtYLBG/preview?usp=drive_link"
                         className="w-full"
                         style={{ height: "800px", background: "#fff" }}
                         title="Hardik Singla Resume"
@@ -80,7 +76,7 @@ export default function ResumePage() {
                     <div className="w-2 h-2 rounded-full" style={{ background: "#F0C020" }} />
                     <p className="text-sm font-medium" style={{ color: "#666" }}>
                         If the PDF doesn&apos;t load, use the Download button above or{" "}
-                        <a href="/resume.pdf" className="font-bold underline" style={{ color: "#D02020" }}>
+                        <a href="https://drive.google.com/file/d/1-b04L7S1SG-Q6hDqUIM-R3lcv4gtYLBG/view?usp=drive_link" className="font-bold underline" style={{ color: "#D02020" }}>
                             click here to open it directly
                         </a>
                         .

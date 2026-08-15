@@ -13,8 +13,7 @@ const projects = [
         color: "#1040C0",
         textColor: "#fff",
         tech: ["Next.js", "Gemini", "Google Pub/Sub", "MCP", "Gmail API", "TypeScript"],
-        github: "https://github.com/hardiksingla/videoboard-ai",
-        demo: "#",
+        github: "https://github.com/hardiksingla/task-board",
         architecture: [
             "User",
             "Next.js Dashboard",
@@ -43,8 +42,7 @@ const projects = [
         color: "#D02020",
         textColor: "#fff",
         tech: ["Python", "Flask", "Browser Extension", "ML", "Scikit-learn", "JavaScript"],
-        github: "https://github.com/hardiksingla/behavioral-biometrics",
-        demo: "#",
+        github: "https://github.com/hardiksingla/capstone",
         architecture: [
             "Browser Extension",
             "Raw Behaviour Events",
@@ -72,8 +70,7 @@ const projects = [
         color: "#F0C020",
         textColor: "#121212",
         tech: ["Python", "Gemini", "RAG", "Embedding Search", "Tkinter", "ChromaDB"],
-        github: "https://github.com/hardiksingla/prodev-ai",
-        demo: "#",
+        github: "https://github.com/hardiksingla/ProDev.AI",
         architecture: [
             "User Query",
             "Desktop App",
@@ -102,8 +99,7 @@ const projects = [
         color: "#121212",
         textColor: "#fff",
         tech: ["React", "Node.js", "MongoDB", "Shopify API", "WebSockets", "Barcode Scanner"],
-        github: "https://github.com/hardiksingla/order-packing",
-        demo: "#",
+        github: "https://github.com/hardiksingla/pickup",
         architecture: [
             "Shopify",
             "Node.js Backend",
@@ -262,12 +258,6 @@ function ProjectModal({
                             className="btn-bauhaus btn-red text-sm"
                         >
                             <ExternalLink size={14} /> GitHub
-                        </a>
-                        <a
-                            href={project.demo}
-                            className="btn-bauhaus btn-white text-sm"
-                        >
-                            <ExternalLink size={14} /> Live Demo
                         </a>
                     </div>
                 </div>

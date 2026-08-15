@@ -16,15 +16,15 @@ const contactLinks = [
     {
         label: "LinkedIn",
         value: "linkedin.com/in/hardiksingla",
-        href: "https://linkedin.com/in/hardiksingla",
+        href: "https://www.linkedin.com/in/hardik-singla-163112232/",
         icon: User,
         color: "#1040C0",
         textColor: "#fff",
     },
     {
         label: "Email",
-        value: "hardiksingla@email.com",
-        href: "mailto:hardiksingla@email.com",
+        value: "07hardiksingla@gmail.com",
+        href: "mailto:07hardiksingla@gmail.com",
         icon: Mail,
         color: "#D02020",
         textColor: "#fff",
