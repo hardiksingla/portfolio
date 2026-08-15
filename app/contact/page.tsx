@@ -31,7 +31,7 @@ const contactLinks = [
     },
     {
         label: "Location",
-        value: "Vellore, India",
+        value: "Bangalore, India",
         href: "#",
         icon: MapPin,
         color: "#F0C020",

@@ -135,7 +135,7 @@ export default function About() {
                             {/* Quick facts */}
                             <div className="grid grid-cols-2 gap-3">
                                 {[
-                                    { label: "Location", value: "Vellore, India" },
+                                    { label: "Location", value: "Bangalore, India" },
                                     { label: "Status", value: "SDE Intern" },
                                     { label: "Focus", value: "AI + Backend" },
                                     { label: "Goal", value: "Full-Time 2026" },

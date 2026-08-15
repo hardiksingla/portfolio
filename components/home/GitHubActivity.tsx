@@ -1,44 +1,40 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Star, GitFork } from "lucide-react";
+import { ExternalLink, GitFork } from "lucide-react";
 
 const pinnedRepos = [
     {
-        name: "videoboard-ai",
-        description: "AI-powered video organizer using Gemini, Google Pub/Sub, and MCP",
-        stars: 12,
-        forks: 3,
+        name: "portfolio",
+        description: "Personal portfolio website built with Next.js 16, Tailwind v4, and Framer Motion — Bauhaus-inspired design.",
         lang: "TypeScript",
         langColor: "#3178c6",
-        topics: ["AI", "Next.js", "MCP"],
+        topics: ["Next.js", "Tailwind", "Framer Motion"],
+        href: "https://github.com/hardiksingla/portfolio",
+    },
+    {
+        name: "EmailAgent",
+        description: "AI-powered email agent that reads, classifies, and responds to emails using an LLM-backed pipeline.",
+        lang: "JavaScript",
+        langColor: "#f1e05a",
+        topics: ["AI Agent", "LLM", "Automation"],
+        href: "https://github.com/hardiksingla/EmailAgent",
     },
     {
         name: "behavioral-biometrics",
         description: "Browser extension + ML pipeline for detecting suspicious exam behavior",
-        stars: 8,
-        forks: 2,
         lang: "Python",
         langColor: "#3572a5",
-        topics: ["ML", "Browser Extension", "Flask"],
+        topics: ["Python", "ML", "Browser Extension"],
+        href: "https://github.com/hardiksingla/behavioral-biometrics",
     },
     {
-        name: "prodev-ai",
-        description: "Desktop RAG app for developers — Gemini + embedding search + local docs",
-        stars: 15,
-        forks: 4,
-        lang: "Python",
-        langColor: "#3572a5",
-        topics: ["RAG", "Gemini", "AI"],
-    },
-    {
-        name: "order-packing-system",
-        description: "Shopify order packing dashboard with barcode scanner and real-time validation",
-        stars: 6,
-        forks: 1,
-        lang: "JavaScript",
-        langColor: "#f1e05a",
-        topics: ["Shopify", "MERN", "Dashboard"],
+        name: "task-board",
+        description: "A minimal Kanban-style task board built in TypeScript with drag-and-drop support.",
+        lang: "TypeScript",
+        langColor: "#3178c6",
+        topics: ["TypeScript", "Kanban", "UI"],
+        href: "https://github.com/hardiksingla/task-board",
     },
 ];
 
@@ -80,16 +76,20 @@ export default function GitHubActivity() {
                 {/* Pinned Repos */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
                     {pinnedRepos.map((repo, i) => (
-                        <motion.div
+                        <motion.a
                             key={repo.name}
+                            href={repo.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.4, delay: i * 0.1 }}
-                            className="group relative p-5 border-2 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+                            className="group relative p-5 border-2 transition-all duration-200 hover:-translate-y-1 cursor-pointer block"
                             style={{
                                 background: "#1a1a1a",
                                 borderColor: "#333",
+                                textDecoration: "none",
                             }}
                             onMouseEnter={(e) => {
                                 (e.currentTarget as HTMLElement).style.borderColor = "#F0C020";
@@ -136,20 +136,8 @@ export default function GitHubActivity() {
                                         {repo.lang}
                                     </span>
                                 </div>
-                                <div className="flex items-center gap-1">
-                                    <Star size={12} style={{ color: "#888" }} />
-                                    <span className="text-xs" style={{ color: "#888" }}>
-                                        {repo.stars}
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                    <GitFork size={12} style={{ color: "#888" }} />
-                                    <span className="text-xs" style={{ color: "#888" }}>
-                                        {repo.forks}
-                                    </span>
-                                </div>
                             </div>
-                        </motion.div>
+                        </motion.a>
                     ))}
                 </div>
 

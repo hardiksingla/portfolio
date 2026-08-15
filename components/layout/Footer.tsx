@@ -4,7 +4,6 @@ import { ExternalLink, Mail, User } from "lucide-react";
 const footerLinks = [
     { href: "/projects", label: "Projects" },
     { href: "/experience", label: "Experience" },
-    { href: "/blog", label: "Blog" },
     { href: "/architecture", label: "Architecture" },
     { href: "/now", label: "Now" },
     { href: "/resume", label: "Resume" },

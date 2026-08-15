@@ -98,7 +98,7 @@ const projects = [
         name: "Order Packing System",
         tagline: "Shopify Order Management Dashboard",
         description:
-            "A real-time order packing dashboard integrated with Shopify that uses barcode scanning to validate, track, and process 50K+ orders.",
+            "A real-time order packing dashboard integrated with Shopify that uses barcode scanning to validate, track, and process 100K+ orders.",
         color: "#121212",
         textColor: "#fff",
         tech: ["React", "Node.js", "MongoDB", "Shopify API", "WebSockets", "Barcode Scanner"],
@@ -114,7 +114,7 @@ const projects = [
             "MongoDB",
         ],
         problem:
-            "Manual order packing led to 2-3% error rate on 50K+ orders — wrong items, wrong addresses, and costly returns.",
+            "Manual order packing led to 2-3% error rate on 100K+ orders — wrong items, wrong addresses, and costly returns.",
         solution:
             "Built a real-time barcode-scan validation system integrated with Shopify webhooks, reducing packing errors by 90% and cutting processing time by 40%.",
         challenges: [

@@ -63,7 +63,7 @@ const experiences = [
         tags: ["React", "Node.js", "MongoDB", "Shopify", "MERN"],
         problems: [
             "Needed a high-performance landing page to capture leads at scale",
-            "Order management was manual and error-prone across 50K+ orders",
+            "Order management was manual and error-prone across 100K+ orders",
         ],
         solutions: [
             "Built React landing page that generated 1M+ views and 100K+ qualified leads",

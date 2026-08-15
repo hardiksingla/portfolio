@@ -32,7 +32,7 @@ const achievements = [
         shape: "square",
     },
     {
-        value: 50,
+        value: 100,
         suffix: "K+",
         label: "Orders Processed",
         description: "Order packing system",

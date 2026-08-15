@@ -137,28 +137,21 @@ export default function CurrentFocus() {
                     <p className="label-text text-center mb-6" style={{ color: "#F0C020" }}>
                         Tech Growth Timeline
                     </p>
-                    <div className="flex items-start justify-between overflow-x-auto gap-4 pb-2">
+                    <div className="flex items-start justify-between overflow-x-auto gap-0 pb-2">
                         {[
                             { year: "2023", techs: ["React", "Node", "MongoDB"], color: "#D02020" },
                             { year: "2024", techs: ["Django", "AWS", "Docker"], color: "#1040C0" },
                             { year: "2025", techs: ["Spring Boot", "Java", "Microservices"], color: "#F0C020" },
                             { year: "2026", techs: ["AI Agents", "MCP", "Kafka", "Kubernetes"], color: "#D02020" },
                         ].map(({ year, techs, color }, i, arr) => (
-                            <div key={year} className="flex items-start gap-4 flex-shrink-0">
-                                <div className="flex flex-col items-center">
+                            <div key={year} className="flex items-start flex-shrink-0">
+                                <div className="flex flex-col items-start min-w-[110px]">
                                     <div
-                                        className="w-10 h-10 border-2 flex items-center justify-center font-black text-xs"
+                                        className="w-10 h-10 border-2 flex items-center justify-center font-black text-xs mb-2"
                                         style={{ background: color, color: color === "#F0C020" ? "#121212" : "#fff", borderColor: color }}
                                     >
                                         {year.slice(2)}
                                     </div>
-                                    {i < arr.length - 1 && (
-                                        <div className="flex-1 mt-2 text-center">
-                                            <span style={{ color: "#444" }}>↓</span>
-                                        </div>
-                                    )}
-                                </div>
-                                <div className="min-w-[100px]">
                                     <p className="font-black text-sm mb-2" style={{ color }}>
                                         {year}
                                     </p>
@@ -168,6 +161,11 @@ export default function CurrentFocus() {
                                         </p>
                                     ))}
                                 </div>
+                                {i < arr.length - 1 && (
+                                    <div className="flex items-start pt-3 px-2">
+                                        <span className="font-black text-xl" style={{ color: "#444" }}>→</span>
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
