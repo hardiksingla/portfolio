@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Mail, MapPin, Send, Check, Code2, User } from "lucide-react";
+import { useForm, ValidationError } from '@formspree/react';
 
 const contactLinks = [
     {
@@ -41,17 +42,7 @@ const contactLinks = [
 
 export default function ContactPage() {
     const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
-    const [submitted, setSubmitted] = useState(false);
-    const [sending, setSending] = useState(false);
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        setSending(true);
-        setTimeout(() => {
-            setSending(false);
-            setSubmitted(true);
-        }, 1500);
-    };
+    const [state, handleSubmit] = useForm("xppajavk");
 
     return (
         <main className="pt-24 pb-24 min-h-screen" style={{ background: "#F0F0F0" }}>
@@ -133,7 +124,7 @@ export default function ContactPage() {
                             Send A Message
                         </h2>
 
-                        {submitted ? (
+                        {state.succeeded ? (
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
@@ -151,7 +142,7 @@ export default function ContactPage() {
                                     Thanks! I&apos;ll get back to you within 24 hours.
                                 </p>
                                 <button
-                                    onClick={() => { setSubmitted(false); setForm({ name: "", email: "", subject: "", message: "" }); }}
+                                    onClick={() => window.location.reload()}
                                     className="btn-bauhaus btn-white mt-6"
                                 >
                                     Send Another
@@ -174,6 +165,7 @@ export default function ContactPage() {
                                             </label>
                                             <input
                                                 id={id}
+                                                name={id}
                                                 type={type}
                                                 required
                                                 placeholder={placeholder}
@@ -182,6 +174,7 @@ export default function ContactPage() {
                                                 className="w-full border-2 border-black p-3 text-sm font-medium outline-none transition-all duration-200 focus:shadow-hard-sm"
                                                 style={{ background: "#F0F0F0", fontFamily: "Outfit, sans-serif" }}
                                             />
+                                            <ValidationError prefix={label} field={id} errors={state.errors} />
                                         </div>
                                     ))}
                                 </div>
@@ -192,6 +185,7 @@ export default function ContactPage() {
                                     </label>
                                     <input
                                         id="subject"
+                                        name="subject"
                                         type="text"
                                         required
                                         placeholder="What's this about?"
@@ -200,6 +194,7 @@ export default function ContactPage() {
                                         className="w-full border-2 border-black p-3 text-sm font-medium outline-none transition-all duration-200 focus:shadow-hard-sm"
                                         style={{ background: "#F0F0F0", fontFamily: "Outfit, sans-serif" }}
                                     />
+                                    <ValidationError prefix="Subject" field="subject" errors={state.errors} />
                                 </div>
 
                                 <div className="mb-6">
@@ -208,6 +203,7 @@ export default function ContactPage() {
                                     </label>
                                     <textarea
                                         id="message"
+                                        name="message"
                                         required
                                         rows={5}
                                         placeholder="Tell me about the role, project, or just say hi..."
@@ -216,14 +212,15 @@ export default function ContactPage() {
                                         className="w-full border-2 border-black p-3 text-sm font-medium outline-none resize-none transition-all duration-200 focus:shadow-hard-sm"
                                         style={{ background: "#F0F0F0", fontFamily: "Outfit, sans-serif" }}
                                     />
+                                    <ValidationError prefix="Message" field="message" errors={state.errors} />
                                 </div>
 
                                 <button
                                     type="submit"
-                                    disabled={sending}
+                                    disabled={state.submitting}
                                     className="btn-bauhaus btn-red w-full justify-center"
                                 >
-                                    {sending ? (
+                                    {state.submitting ? (
                                         <>Sending<span className="animate-pulse">...</span></>
                                     ) : (
                                         <><Send size={16} /> Send Message</>
